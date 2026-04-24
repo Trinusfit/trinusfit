@@ -170,7 +170,6 @@ const SCFG = {
   "Excelente":    {c:C.green,  bg:C.gbg},
   "Atenção":      {c:C.yellow, bg:C.ybg},
   "Agendado":     {c:C.purple, bg:C.pbg},
-  "Pendente":     {c:C.yellow, bg:C.ybg},
   "Presente":     {c:C.green,  bg:C.gbg},
   "Falta":        {c:C.red,    bg:C.rbg},
 };
@@ -1236,47 +1235,14 @@ const MENUS = [
 ];
 
 // ═══════════════════════════════════════════════════════════
-// PÁGINAS SIMPLES RESTANTES
-// ═══════════════════════════════════════════════════════════
-function SimpleListPage({ title, items, cols, renderRow, onAdd, onEdit, onDel }) {
-  return (
-    <div>
-      <div style={{display:"flex",justifyContent:"space-between",marginBottom:14,alignItems:"center"}}>
-        <div style={{fontFamily:"'Bebas Neue',sans-serif",fontSize:22,letterSpacing:1}}>{title}</div>
-        <button className="btn btn-p btn-sm" onClick={onAdd}>+ Novo</button>
-      </div>
-      <div className="card">
-        <table>
-          <thead><tr>{cols.map(c=><th key={c}>{c}</th>)}<th>AÇÕES</th></tr></thead>
-          <tbody>
-            {items.map(item=>(
-              <tr key={item.id}>
-                {renderRow(item)}
-                <td><div style={{display:"flex",gap:4}}>
-                  <button className="btn btn-g btn-sm" onClick={()=>onEdit(item)}>✏️</button>
-                  <button className="btn btn-r btn-sm" onClick={()=>onDel(item)}>🗑️</button>
-                </div></td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-    </div>
-  );
-}
-
-// ═══════════════════════════════════════════════════════════
 // APP PRINCIPAL
 // ═══════════════════════════════════════════════════════════
 export default function TrinusFitApp() {
-  const { db, rawAlunos, add, upd, del, genId, save } = useDB();
+  const { db, rawAlunos, add, upd, del, genId } = useDB();
   const [page, setPage] = useState("dashboard");
   const [toast, setToast] = useState(null);
   const [sideOpen, setSideOpen] = useState(true);
   const [showAI, setShowAI] = useState(false);
-  const [modal, setModal] = useState(null);
-  const [delM, setDelM] = useState(null);
-  const [form, setForm] = useState({});
 
   function showToast(msg) { setToast(msg); setTimeout(()=>setToast(null),2400); }
 
